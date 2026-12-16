@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: 241 235 225;
+  --surface: 250 247 242;
+  --ink: 31 27 22;
+  --muted: 106 97 86;
+  --line: 224 214 198;
+  --accent: 122 92 58;
+}
+.dark {
+  --bg: 20 17 14;
+  --surface: 29 25 20;
+  --ink: 242 235 221;
+  --muted: 160 150 136;
+  --line: 52 45 36;
+  --accent: 201 164 120;
+}
+
+@layer base {
+  :focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 2px; }
+  body { @apply bg-bg font-sans text-ink antialiased; }
+  h1, h2, h3 { @apply font-display; }
+  em { @apply font-display; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-md px-5 py-2.5 text-sm font-medium tracking-wide transition disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply bg-ink text-bg hover:opacity-85; }
+  .btn-outline { @apply border border-ink/30 text-ink hover:bg-ink/5; }
+  .btn-danger { @apply bg-red-700 text-white hover:bg-red-600; }
+  .input { @apply w-full rounded-md border border-line bg-surface px-3 py-2.5 text-sm outline-none placeholder:text-muted/70 focus:border-accent focus:ring-1 focus:ring-accent; }
+  .card { @apply rounded-2xl border border-line bg-surface; }
+  .auth-card { @apply card space-y-4 bg-surface/95 p-8 shadow-2xl backdrop-blur-md; }
+  .label { @apply mb-1 block text-sm font-medium; }
+  .eyebrow { @apply text-[11px] uppercase tracking-[0.2em] text-muted; }
+}
