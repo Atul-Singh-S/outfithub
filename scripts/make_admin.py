@@ -3,7 +3,9 @@
     python scripts/make_admin.py you@example.com
 
 (Signing up never grants admin rights, so nobody can claim an admin email before you.)"""
-import asyncio, os, sys
+import asyncio
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from api.db import get_db  # noqa: E402

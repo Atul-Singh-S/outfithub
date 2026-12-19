@@ -48,11 +48,15 @@ async def _build_context(user: dict, message: str) -> str:
         orders.append(f'- {o["created_at"]:%Y-%m-%d}: {names}; total {o["total"]}; status {o["status"]}')
 
     cart = await db.carts.find_one({"user_id": uid})
+    cart_items = (cart or {}).get("items", [])
     cart_lines = []
-    for i in (cart or {}).get("items", []):
-        p = await db.products.find_one({"_id": to_oid(i["product_id"])})
-        if p:
-            cart_lines.append(f'- {p["name"]} x{i["quantity"]} ({i["size"]}/{i["color"]}) at {p["price"]} each')
+    if cart_items:
+        ids = [to_oid(i["product_id"]) for i in cart_items]
+        by_id = {str(p["_id"]): p async for p in db.products.find({"_id": {"$in": ids}})}
+        for i in cart_items:
+            p = by_id.get(i["product_id"])
+            if p:
+                cart_lines.append(f'- {p["name"]} x{i["quantity"]} ({i["size"]}/{i["color"]}) at {p["price"]} each')
 
     words = [re.escape(w) for w in re.findall(r"[a-zA-Z]{3,}", message.lower())][:8]
     products = []

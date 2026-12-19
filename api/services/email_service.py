@@ -35,9 +35,10 @@ async def send_reset_email(to: str, name: str, link: str) -> None:
         print(f"[DEV] Gmail is not configured. Password reset link for {to}:\n{link}")
         return
 
-    first = html.escape(name.split()[0]) if name else "there"
+    first_raw = name.split()[0] if name else "there"
+    first = html.escape(first_raw)
     text = (
-        f"Hi {name.split()[0] if name else 'there'},\n\n"
+        f"Hi {first_raw},\n\n"
         f"Use this link to choose a new OutfitHub password (valid for 30 minutes):\n{link}\n\n"
         "If you didn't ask for this, you can ignore this email. Your password won't change."
     )

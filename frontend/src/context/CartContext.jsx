@@ -13,7 +13,7 @@ export function CartProvider({ children }) {
 
   const refresh = useCallback(async () => {
     if (!user) return setCart(EMPTY)
-    try { setCart((await api.get('/cart')).data) } catch (e) { setCart(EMPTY) }
+    try { setCart((await api.get('/cart')).data) } catch { setCart(EMPTY) }
   }, [user])
 
   useEffect(() => { refresh() }, [refresh])

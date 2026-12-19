@@ -109,7 +109,7 @@ export default function Home() {
         </div>
 
         {loading ? <Spinner /> : error ? (
-          <p className="rounded-lg bg-red-50 p-4 text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>
+          <p className="alert-error p-4">{error}</p>
         ) : products.length === 0 ? (
           <p className="py-16 text-center text-muted">No products found.</p>
         ) : (

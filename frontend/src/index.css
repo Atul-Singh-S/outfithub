@@ -36,4 +36,6 @@
   .auth-card { @apply card space-y-4 bg-surface/95 p-8 shadow-2xl backdrop-blur-md; }
   .label { @apply mb-1 block text-sm font-medium; }
   .eyebrow { @apply text-[11px] uppercase tracking-[0.2em] text-muted; }
+  .alert-error { @apply rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300; }
+  .alert-success { @apply rounded-lg bg-green-50 p-3 text-sm text-green-800 dark:bg-green-950 dark:text-green-300; }
 }

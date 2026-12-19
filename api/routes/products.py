@@ -27,6 +27,7 @@ async def list_products(
     query: dict = {}
     if category:
         query["category"] = category
+    search = search.strip() if search else None
     if search:
         query["name"] = {"$regex": re.escape(search), "$options": "i"}
     if min_price is not None or max_price is not None:

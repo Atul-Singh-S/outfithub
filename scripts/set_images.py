@@ -4,7 +4,10 @@
    classic-white-oxford-shirt.jpg   (see frontend/public/IMAGES.md for the full list)
 2. From the project root, with the venv active, run:  python scripts/set_images.py
 """
-import asyncio, os, re, sys
+import asyncio
+import os
+import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)

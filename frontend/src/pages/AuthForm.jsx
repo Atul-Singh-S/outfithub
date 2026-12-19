@@ -44,7 +44,7 @@ export default function AuthForm({ mode }) {
           <PasswordInput value={form.password} onChange={set('password')} minLength={isSignup ? 8 : 1} autoComplete={isSignup ? 'new-password' : 'current-password'} />
           {isSignup && <p className="mt-1 text-xs text-muted">At least 8 characters.</p>}
         </div>
-        {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+        {error && <p className="alert-error">{error}</p>}
         <button className="btn btn-primary w-full py-3" disabled={busy}>{busy ? 'Please wait…' : isSignup ? 'Sign up' : 'Sign in'}</button>
         <p className="text-center text-sm text-muted">
           {isSignup ? <>Already have an account? <Link className="text-ink underline" to="/login">Sign in</Link></>

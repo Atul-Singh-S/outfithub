@@ -47,7 +47,7 @@ export default function ChatPanel() {
   }
 
   const clear = async () => {
-    try { await api.delete('/ai/history'); setMsgs([]) } catch (e) {}
+    try { await api.delete('/ai/history'); setMsgs([]) } catch {}
   }
 
   return (

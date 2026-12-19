@@ -1,9 +1,11 @@
 """Insert sample products. Run from the project root:  python scripts/seed.py"""
-import asyncio, os, sys
-from datetime import datetime, timezone
+import asyncio
+import os
+import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from api.db import get_db  # noqa: E402
+from api.utils import now  # noqa: E402
 
 S = ["S", "M", "L", "XL"]
 PRODUCTS = [
@@ -27,10 +29,10 @@ async def main():
     if await db.products.count_documents({}) > 0:
         print("Products already exist; skipping seed.")
         return
-    now = datetime.now(timezone.utc)
+    ts = now()
     docs = [
         {"name": n, "description": d, "price": p, "category": c, "sizes": s, "colors": col,
-         "stock": st, "image_url": None, "created_at": now}
+         "stock": st, "image_url": None, "created_at": ts}
         for n, d, p, c, s, col, st in PRODUCTS
     ]
     await db.products.insert_many(docs)

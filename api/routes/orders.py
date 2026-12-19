@@ -31,10 +31,11 @@ async def checkout(body: CheckoutIn, user: dict = Depends(get_current_user)):
     reserved, order_items, total = [], [], 0.0
     try:
         for i in items:
-            product = await db.products.find_one({"_id": to_oid(i["product_id"])})
+            oid = to_oid(i["product_id"])
+            product = await db.products.find_one({"_id": oid})
             # Atomic stock decrement: only succeeds if enough stock remains.
             result = await db.products.update_one(
-                {"_id": to_oid(i["product_id"]), "stock": {"$gte": i["quantity"]}},
+                {"_id": oid, "stock": {"$gte": i["quantity"]}},
                 {"$inc": {"stock": -i["quantity"]}},
             ) if product else None
             if not result or result.modified_count == 0:

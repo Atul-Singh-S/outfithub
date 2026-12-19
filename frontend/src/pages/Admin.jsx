@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import api, { errMsg } from '../api/client'
 import { CATEGORIES, cap, money } from '../utils'
 
@@ -61,10 +61,13 @@ export default function Admin() {
         .then((r) => { setProducts(r.data.slice(0, PAGE)); setHasNext(r.data.length > PAGE) })
         .catch((e) => setError(errMsg(e)))
         .finally(() => setLoading(false))
-      api.get('/products/stats').then((r) => setStats(r.data)).catch(() => {})
     }, 300)
     return () => clearTimeout(t)
   }, [search, filter, lowFirst, page, tick])
+
+  useEffect(() => {
+    api.get('/products/stats').then((r) => setStats(r.data)).catch(() => {})
+  }, [tick])
 
   const changeFilter = (f) => { setFilter(f); setPage(0) }
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
@@ -143,7 +146,7 @@ export default function Admin() {
         </form>
       )}
 
-      {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+      {error && <p className="alert-error">{error}</p>}
 
       <div className="flex flex-wrap items-center gap-3">
         <input className="input !w-full sm:!w-64" placeholder="Search by name…" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0) }} />

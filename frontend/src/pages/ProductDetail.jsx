@@ -21,6 +21,8 @@ export default function ProductDetail() {
   const [msg, setMsg] = useState(null)
 
   useEffect(() => {
+    setError('')
+    setProduct(null)
     api.get(`/products/${id}`)
       .then((r) => { setProduct(r.data); setSize(r.data.sizes[0] || ''); setColor(r.data.colors[0] || '') })
       .catch((e) => setError(errMsg(e)))

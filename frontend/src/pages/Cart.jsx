@@ -64,7 +64,7 @@ export default function Cart() {
           <label className="label">Shipping address</label>
           <textarea className="input" rows={3} required minLength={10} placeholder="House no, street, city, PIN" value={address} onChange={(e) => setAddress(e.target.value)} />
         </div>
-        {error && <p className="rounded-lg bg-red-50 p-3 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+        {error && <p className="alert-error">{error}</p>}
         <button className="btn btn-primary w-full py-3" disabled={busy}>{busy ? 'Placing order…' : 'Place order'}</button>
       </form>
     </div>

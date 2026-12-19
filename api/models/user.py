@@ -1,4 +1,6 @@
-from pydantic import BaseModel, EmailStr, Field, field_validator
+from typing import Annotated
+
+from pydantic import AfterValidator, BaseModel, EmailStr, Field
 
 
 def _bcrypt_limit(v: str) -> str:
@@ -7,12 +9,13 @@ def _bcrypt_limit(v: str) -> str:
     return v
 
 
+Password = Annotated[str, Field(min_length=8, max_length=72), AfterValidator(_bcrypt_limit)]
+
+
 class SignupIn(BaseModel):
     name: str = Field(min_length=2, max_length=60)
     email: EmailStr
-    password: str = Field(min_length=8, max_length=72)
-
-    _check = field_validator("password")(_bcrypt_limit)
+    password: Password
 
 
 class LoginIn(BaseModel):
@@ -39,6 +42,4 @@ class ForgotIn(BaseModel):
 
 class ResetIn(BaseModel):
     token: str = Field(min_length=20, max_length=200)
-    password: str = Field(min_length=8, max_length=72)
-
-    _check = field_validator("password")(_bcrypt_limit)
+    password: Password

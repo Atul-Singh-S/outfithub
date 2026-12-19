@@ -17,10 +17,11 @@ async def chat(body: ChatIn, user: dict = Depends(get_current_user)):
     recent = [m async for m in db.chat_messages.find({"user_id": user["id"]}).sort("created_at", -1).limit(10)]
     history = [{"role": m["role"], "content": m["content"]} for m in reversed(recent)]
 
-    reply = await generate_reply(user, body.message.strip(), history)
+    msg = body.message.strip()
+    reply = await generate_reply(user, msg, history)
 
     await db.chat_messages.insert_many([
-        {"user_id": user["id"], "role": "user", "content": body.message.strip(), "created_at": now()},
+        {"user_id": user["id"], "role": "user", "content": msg, "created_at": now()},
         {"user_id": user["id"], "role": "assistant", "content": reply, "created_at": now()},
     ])
     return ChatOut(reply=reply)
